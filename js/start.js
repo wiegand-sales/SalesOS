@@ -453,8 +453,8 @@ var ZPB_ROWS=[['woche','Wochenansicht','alle Werte von Montag bis heute · Popup
   ['top3','Top 3 des Tages','Treppchen, danach der Margen-Champion',true],
   ['do','Ausgleichstag am Freitag','wer höchstens 20 Optimierungen vom Wochenziel entfernt ist',true],
   ['fr','Endspurt zum Wochenziel','wer beim Wochenziel noch hinterherhängt',true],
-  ['sl1','Schlusslicht des Tages (Vormittag)','griesgrämiger Tannenbaum für die niedrigste Opt./Std. · nur mit Weihnachts-Theme',false],
-  ['sl2','Schlusslicht des Tages (Nachmittag)','griesgrämiger Tannenbaum für die niedrigste Opt./Std. · nur mit Weihnachts-Theme',false]];
+  ['sl1','Schlusslicht des Tages (Vormittag)','griesgrämiger Tannenbaum bzw. Silvesterrakete für die niedrigste Opt./Std. · nur mit Weihnachts- oder Neujahrs-Theme',false],
+  ['sl2','Schlusslicht des Tages (Nachmittag)','griesgrämiger Tannenbaum bzw. Silvesterrakete für die niedrigste Opt./Std. · nur mit Weihnachts- oder Neujahrs-Theme',false]];
 setInterval(liveZieleSync,10*60*1000);setTimeout(liveZieleSync,20000);
 var wiegandNavOpen=true;
 var coachingNavOpen=false;

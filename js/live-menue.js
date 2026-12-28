@@ -45,7 +45,8 @@ function liveSettingsSave(){if(currentUserRole!=='admin')return;var g=function(i
   var fo={};figPeople().forEach(function(e){var el=document.getElementById('set_fokus_'+e.id);fo[e.id]=el?el.value:figFokus(e);});
   var c=Object.assign({},settings.liveConfig||{},{crOEM:n('ls_fo'),knappOEM:n('ls_fok'),crMY:n('ls_my'),knappMY:n('ls_myk'),crTW:n('ls_tw'),knappTW:n('ls_twk'),crSM:n('ls_sm'),knappSM:n('ls_smk'),crAO:n('ls_ao'),knappAO:n('ls_aok'),optProStd:n('ls_oph'),fokus:fo,
     feiern:{aufstieg:cb('lf_auf'),ziel:cb('lf_ziel'),marge:cb('lf_marge'),margeSchwelle:n('lf_margeS')||2000,auftrag:cb('lf_auftrag'),auftragSchwelle:n('lf_auftragS')||500,team:cb('lf_team'),teamSchritt:n('lf_teamS')||100,zaehlen:cb('lf_zaehl'),kippen:cb('lf_kipp')},dori:{cameo:cb('ld_cameo')},
-    weihnachten:{an:cb('lx_an'),schneeMin:n('lx_schnee')||5,santaMin:n('lx_santa')||15,rudolfMin:n('lx_rudolf')||10}});
+    weihnachten:{an:cb('lx_an'),schneeMin:n('lx_schnee')||5,santaMin:n('lx_santa')||15,rudolfMin:n('lx_rudolf')||10},
+    neujahr:{an:cb('ln_an'),konfettiMin:n('ln_konfetti')||5,raketeMin:n('ln_rakete')||10,schweinMin:n('ln_schwein')||10}});
   liveCfgSave(c,function(res){if(res&&res.error){alert('Speichern fehlgeschlagen: '+res.error.message);return;}LIVE.msg='Einstellungen gespeichert. Die Fernseher übernehmen sie innerhalb einer Minute.';renderLive();});}
 function liveFokusSet(id,v){var el=document.getElementById('set_fokus_'+id);if(el)el.value=v;var g=document.getElementById('fk_'+id);if(g)g.querySelectorAll('button').forEach(function(x){x.className=x.textContent===v?'on':'';});}
 function liveSettingsHtml(){var adm=currentUserRole==='admin',dis=adm?'':' disabled',c=settings.liveConfig||{},F=c.feiern||{},Dr=c.dori||{};
@@ -74,6 +75,10 @@ function liveSettingsHtml(){var adm=currentUserRole==='admin',dis=adm?'':' disab
   h+='<div class="card card-static" style="margin:0 0 16px"><div class="card-title">Weihnachten</div><div class="kal-note" style="margin-bottom:12px">Schnee, Tannen, Weihnachtsmützen, Santa und Rudolf auf den Fernsehern · aus = Ansicht wie sonst · Abstände in Minuten</div>'
     +'<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 28px;align-items:center">'
     +line(cbx('lx_an',Wx.an,'Weihnachts-Theme an'))+line('Schneefall alle',num('lx_schnee',Wx.schneeMin,'5'))+line('Santa alle',num('lx_santa',Wx.santaMin,'15'))+line('Rudolf alle',num('lx_rudolf',Wx.rudolfMin,'10'))+'</div></div>';
+  var Nj=c.neujahr||{}; // Standard aus: nur an, wenn ausdrücklich eingeschaltet
+  h+='<div class="card card-static" style="margin:0 0 16px"><div class="card-title">Neujahr</div><div class="kal-note" style="margin-bottom:12px">Ballons 2027, Luftschlangen, Partyhüte, Konfetti, Feuerwerk und Glücksschwein auf den Fernsehern · aus = Ansicht wie sonst · sind beide Themes an, gilt Neujahr · Abstände in Minuten</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 28px;align-items:center">'
+    +line(cbx('ln_an',Nj.an===true,'Neujahrs-Theme an'))+line('Konfetti alle',num('ln_konfetti',Nj.konfettiMin,'5'))+line('Feuerwerk alle',num('ln_rakete',Nj.raketeMin,'10'))+line('Glücksschwein alle',num('ln_schwein',Nj.schweinMin,'10'))+'</div></div>';
   var P=figPeople();
   h+='<div class="card card-static" style="margin:0"><div class="card-title"><i class="ti ti-focus-2"></i> CR Fokus je Agent</div><div class="kal-note" style="margin-bottom:10px">welche CR in der Zeile „CR Fokus“ zählt</div>'
     +'<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 18px">'
